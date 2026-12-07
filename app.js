@@ -53,7 +53,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.16, rootMargin: '0px 0px -36px 0px' }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -229,7 +229,7 @@
       if (!userInteracted) {
         setAutoScroll(true);
       }
-    }, 2000);
+    }, 5000);
 
     window.addEventListener('wheel', (e) => {
       if (Math.abs(e.deltaY) >= 20) {
@@ -302,7 +302,7 @@
                 syncMusicUi(true);
                 events.forEach((evt) => document.removeEventListener(evt, unlockOnGesture));
               })
-              .catch(() => {});
+              .catch(() => { });
           };
           events.forEach((evt) => {
             document.addEventListener(evt, unlockOnGesture, { passive: true });
@@ -396,13 +396,13 @@
 
     const sampleSuggestions = [
       'Chúc hai bạn trăm năm hạnh phúc, mãi luôn yêu thương và đồng hành cùng nhau trên mọi chặng đường!',
-      'Chúc mừng ngày trọng đại của Minh Hải & Thanh Thảo! Chúc gia đình nhỏ luôn tràn ngập tiếng cười.',
+      'Chúc mừng ngày trọng đại của Thế Hải & Thanh Thảo! Chúc gia đình nhỏ luôn tràn ngập tiếng cười.',
       'Happy Wedding! Chúc hai bạn sớm có tin vui và luôn giữ mãi ngọn lửa ấm áp như ngày hôm nay.'
     ];
 
     const defaultWishes = [
-      { name: 'Anh Tuấn & Chị Lan', text: 'Chúc hai em trăm năm hạnh phúc, bên nhau trọn đời!' },
-      { name: 'Nhóm bạn Đại học', text: 'Quá đẹp đôi! Hẹn gặp hai bạn tại White Palace ngày 20/12 nhé!' }
+      // { name: 'Anh Tuấn & Chị Lan', text: 'Chúc hai em trăm năm hạnh phúc, bên nhau trọn đời!' },
+      // { name: 'Nhóm bạn Đại học', text: 'Quá đẹp đôi! Hẹn gặp hai bạn tại White Palace ngày 20/12 nhé!' }
     ];
 
     function loadWishes() {

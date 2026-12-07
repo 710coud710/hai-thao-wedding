@@ -217,1132 +217,1184 @@ a {
 }
 
 /* ==========================================================================
-   Scroll Reveal (IntersectionObserver)
+   Scroll Reveal (IntersectionObserver — gradual fade/slide/zoom like ewedinvite)
    ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
+}
+
+.reveal-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-zoom {
+  transform: scale(0.93) translate3d(0, 18px, 0);
 }
 
 .reveal.is-visible {
   opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Gradual stagger for children inside .reveal-stagger */
+.reveal-stagger>* {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-stagger.is-visible>* {
+  opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.reveal-stagger.is-visible>*:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.reveal-stagger.is-visible>*:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.reveal-stagger.is-visible>*:nth-child(3) {
+  transition-delay: 0.32s;
+}
+
+.reveal-stagger.is-visible>*:nth-child(4) {
+  transition-delay: 0.44s;
+}
+
+.reveal-stagger.is-visible>*:nth-child(5) {
+  transition-delay: 0.56s;
+}
+
+.reveal-stagger.is-visible>*:nth-child(6) {
+  transition-delay: 0.68s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+
+    .reveal,
+    .reveal-stagger>* {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .petal {
+      display: none;
+    }
   }
 
-  .petal {
-    display: none;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Section 1: Hero (MAUTRANGVOAN Layout with main-wedding.jpeg)
    ========================================================================== */
-.hero {
-  position: relative;
-  width: 100%;
-  background: #ffffff;
-}
-
-.hero-media {
-  position: relative;
-  width: 100%;
-  height: 68dvh;
-  min-height: 460px;
-  max-height: 570px;
-  overflow: hidden;
-  background: #f5f3ef;
-}
-
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  transform: scale(1.03);
-  animation: heroSubtleZoom 14s ease-out forwards;
-}
-
-@keyframes heroSubtleZoom {
-  from {
-    transform: scale(1.06);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
-/* White veil fade at the bottom of the hero photo */
-.hero-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0) 35%,
-      rgba(255, 255, 255, 0.72) 76%,
-      #ffffff 100%);
-  pointer-events: none;
-}
-
-.hero-top-tag {
-  position: absolute;
-  top: 22px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: 0.8rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
-}
-
-.hero-overlay-content {
-  position: relative;
-  margin-top: -96px;
-  padding: 0 24px 32px;
-  text-align: center;
-  z-index: 2;
-}
-
-.hero-save-date {
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-
-.hero-couple {
-  font-family: var(--font-script);
-  font-size: clamp(2.2rem, 8.5vw, 2.65rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--text-main);
-  margin-bottom: 8px;
-}
-
-.hero-couple .amp {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.5rem;
-  color: var(--accent);
-  margin: 0 4px;
-}
-
-.hero-date-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
-}
-
-.hero-date-line::before,
-.hero-date-line::after {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--accent-soft);
-}
-
-.hero-actions {
-  margin-top: 20px;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-/* ==========================================================================
-   Common Section Styling & Buttons
-   ========================================================================== */
-.section {
-  padding: 44px 22px;
-  position: relative;
-}
-
-.section-soft {
-  background-color: var(--bg-soft);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-/* Subtle pleated white veil texture via pure CSS gradients */
-.section-veil {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse at 15% 10%, rgba(236, 230, 220, 0.35), transparent 55%),
-    radial-gradient(ellipse at 85% 90%, rgba(236, 230, 220, 0.3), transparent 55%);
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 26px;
-}
-
-.section-kicker {
-  font-family: var(--font-serif);
-  font-size: 0.78rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.section-title {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-main);
-  text-transform: uppercase;
-}
-
-.divider-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 10px auto 0;
-  width: 140px;
-}
-
-.divider-ornament span {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 22px;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.btn:active {
-  transform: translateY(2px) scale(0.98);
-}
-
-.btn-primary {
-  background-color: var(--text-main);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(43, 41, 39, 0.14);
-}
-
-.btn-primary:hover {
-  background-color: #1a1817;
-}
-
-.btn-outline {
-  background-color: #ffffff;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-}
-
-.btn-sm {
-  padding: 8px 16px;
-  font-size: 0.78rem;
-}
-
-/* ==========================================================================
-   Section 2: Family & Announcement (MAUTRANGVOAN 2-col + Portrait)
-   ========================================================================== */
-.families-grid {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 12px;
-  align-items: start;
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.families-divider {
-  width: 1px;
-  height: 100%;
-  min-height: 76px;
-  background: var(--border);
-}
-
-.family-side-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.family-parents {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--text-main);
-  line-height: 1.45;
-}
-
-.family-address {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.announce-box {
-  text-align: center;
-  padding: 24px 18px;
-  background: var(--bg-soft);
-  /* border: 1px solid var(--border); */
-  border-radius: var(--radius-lg);
-}
-
-.announce-lead {
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-}
-
-.announce-names {
-  font-family: var(--font-script);
-  font-size: 2.35rem;
-  color: var(--text-main);
-  line-height: 1.15;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-width: 280px;
-  margin: 0 auto;
-}
-
-.announce-names .name-groom {
-  align-self: flex-start;
-  text-align: left;
-}
-
-.announce-names .name-amp {
-  align-self: center;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.45rem;
-  color: var(--accent);
-  line-height: 1;
-}
-
-.announce-names .name-bride {
-  align-self: flex-end;
-  text-align: right;
-}
-
-.announce-sub {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-top: 6px;
-}
-
-.featured-frame {
-  margin-top: 22px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 6px solid #ffffff;
-  box-shadow: var(--shadow-soft);
-}
-
-.featured-frame img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-/* ==========================================================================
-   Section 3: Ceremony & Reception Cards (Chungdoi Stacked Date Style)
-   ========================================================================== */
-.event-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 26px 20px;
-  text-align: center;
-  box-shadow: var(--shadow-card);
-}
-
-.event-card+.event-card {
-  margin-top: 16px;
-}
-
-.event-badge {
-  display: inline-block;
-  padding: 5px 16px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-main);
-  margin-bottom: 14px;
-}
-
-.event-time {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-}
-
-.stacked-date {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin: 12px 0;
-}
-
-.stacked-date .side {
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding: 6px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  min-width: 82px;
-}
-
-.stacked-date .day-num {
-  font-family: var(--font-serif);
-  font-size: 2.8rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--text-main);
-}
-
-.event-lunar {
-  font-size: 0.78rem;
-  font-style: italic;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-}
-
-.event-venue {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text-main);
-}
-
-.event-venue-note {
-  font-size: 0.76rem;
-  font-style: italic;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-
-/* ==========================================================================
-   Section 4: 3D Coverflow Album (Chungdoi Style)
-   ========================================================================== */
-.coverflow-wrapper {
-  position: relative;
-  width: 100%;
-  padding: 10px 0 18px;
-}
-
-.coverflow-stage {
-  position: relative;
-  height: 360px;
-  perspective: 1000px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.coverflow-slide {
-  position: absolute;
-  width: 230px;
-  height: 330px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #ffffff;
-  border: 5px solid #ffffff;
-  box-shadow: 0 14px 32px rgba(43, 41, 39, 0.14);
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.48s ease,
-    filter 0.48s ease;
-  will-change: transform, opacity;
-  cursor: pointer;
-}
-
-.coverflow-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.coverflow-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 15;
-  color: var(--text-main);
-  transition: transform 0.15s ease, background 0.2s ease;
-}
-
-.coverflow-nav:active {
-  transform: translateY(-50%) scale(0.92);
-}
-
-.coverflow-prev {
-  left: 6px;
-}
-
-.coverflow-next {
-  right: 6px;
-}
-
-.coverflow-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.coverflow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: #dcd6cd;
-  transition: width 0.3s ease, background-color 0.3s ease;
-}
-
-.coverflow-dot.active {
-  width: 22px;
-  background: var(--text-main);
-}
-
-/* ==========================================================================
-   Section 5: Calendar & Add to Calendar + RSVP CTA (Chungdoi Style)
-   ========================================================================== */
-.calendar-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px 16px;
-  box-shadow: var(--shadow-card);
-}
-
-.calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 0 6px 12px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 12px;
-}
-
-.calendar-month {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.calendar-year {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  text-align: center;
-}
-
-.cal-weekday {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-light);
-  padding-bottom: 6px;
-}
-
-.cal-day {
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.84rem;
-  color: var(--text-main);
-  position: relative;
-}
-
-.cal-day.muted {
-  color: #ccc6bd;
-}
-
-.cal-day.is-wedding {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.cal-day.is-wedding::before {
-  content: "";
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  background: var(--text-main);
-  border-radius: 50%;
-  z-index: 0;
-}
-
-.cal-day.is-wedding span {
-  position: relative;
-  z-index: 1;
-}
-
-.calendar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-/* ==========================================================================
-   Section 6: Map & Venue (Chungdoi Style)
-   ========================================================================== */
-.map-frame {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: #f5f3ef;
-  height: 220px;
-  margin: 16px 0;
-}
-
-.map-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* ==========================================================================
-   Section 7: Dress Code & Timeline (Chungdoi Style)
-   ========================================================================== */
-.dresscode-swatches {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 16px;
-}
-
-.swatch-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.swatch-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-}
-
-.timeline-list {
-  position: relative;
-  max-width: 320px;
-  margin: 0 auto;
-  padding-left: 24px;
-}
-
-.timeline-list::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: var(--border);
-}
-
-.timeline-item {
-  position: relative;
-  padding-bottom: 20px;
-}
-
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-dot {
-  position: absolute;
-  left: -22px;
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid var(--accent);
-}
-
-.timeline-time {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.timeline-label {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-main);
-}
-
-/* ==========================================================================
-   Section 8: Guestbook (Sổ Lưu Bút)
-   ========================================================================== */
-.form-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
-}
-
-.input-field {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-soft);
-  font-size: 0.88rem;
-  outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-  margin-bottom: 10px;
-}
-
-.input-field:focus {
-  border-color: var(--accent);
-  background: #ffffff;
-}
-
-textarea.input-field {
-  min-height: 82px;
-  resize: vertical;
-}
-
-.form-row-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.wishes-list {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 260px;
-  overflow-y: auto;
-  padding-right: 4px;
-}
-
-.wish-item {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-}
-
-.wish-author {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 2px;
-}
-
-.wish-text {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   Section 9: Gift Box (Hộp Quà Mừng)
-   ========================================================================== */
-.gift-box-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px 20px;
-  text-align: center;
-  box-shadow: var(--shadow-soft);
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.gift-box-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 36px rgba(43, 41, 39, 0.08);
-}
-
-.gift-icon-wrap {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-}
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-.footer {
-  padding: 40px 24px 90px;
-  text-align: center;
-  background: #ffffff;
-  border-top: 1px solid var(--border);
-}
-
-.footer-thanks {
-  font-family: var(--font-script);
-  font-size: 2.3rem;
-  color: var(--text-main);
-  margin-bottom: 6px;
-}
-
-.footer-note {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   Floating Controls (Music, Auto-Scroll, Scroll Top)
-   ========================================================================== */
-.floating-left {
-  position: fixed;
-  bottom: 14px;
-  left: max(12px, calc(50% - 274px));
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.floating-right {
-  position: fixed;
-  bottom: 14px;
-  right: max(12px, calc(50% - 274px));
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.fab {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-main);
-  transition: transform 0.18s ease, background-color 0.2s ease;
-}
-
-.fab:active {
-  transform: scale(0.92);
-}
-
-.fab.is-active {
-  background: var(--text-main);
-  color: #ffffff;
-  border-color: var(--text-main);
-}
-
-.fab.fab-music {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-.fab.fab-music.is-active {
-  background: transparent;
-}
-
-.fab.fab-music img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-}
-
-/* Equalizer bars for music button */
-.eq-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 14px;
-}
-
-.eq-bars span {
-  width: 2.5px;
-  height: 5px;
-  background: currentColor;
-  border-radius: 2px;
-}
-
-.fab.is-playing .eq-bars span {
-  animation: eqBounce 0.9s ease-in-out infinite alternate;
-}
-
-.fab.is-playing .eq-bars span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.fab.is-playing .eq-bars span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-@keyframes eqBounce {
-  0% {
-    height: 4px;
-  }
-
-  100% {
-    height: 14px;
-  }
-}
-
-/* ==========================================================================
-   Native <dialog> Modals (RSVP, Gift QR, Lightbox)
-   ========================================================================== */
-dialog.modal {
-  margin: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px 20px;
-  width: min(92vw, 390px);
-  background: #ffffff;
-  color: var(--text-main);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
-}
-
-dialog.modal::backdrop {
-  background: rgba(25, 23, 21, 0.45);
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.modal-title {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.modal-close {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-}
-
-.qr-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.qr-card {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 10px;
-  text-align: center;
-  background: var(--bg-soft);
-}
-
-.qr-card img {
-  width: 120px;
-  height: 120px;
-  margin: 8px auto;
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 4px;
-}
-
-.qr-role {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.qr-bank {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  word-break: break-all;
-}
-
-.qr-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.qr-actions .btn {
-  width: 100%;
-  padding: 7px 10px;
-  font-size: 0.74rem;
-}
-
-dialog.lightbox {
-  margin: auto;
-  border: none;
-  background: transparent;
-  max-width: 94vw;
-  max-height: 90dvh;
-  padding: 0;
-  overflow: visible;
-}
-
-dialog.lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.85);
-}
-
-dialog.lightbox img {
-  max-height: 84dvh;
-  max-width: 92vw;
-  border-radius: 12px;
-  object-fit: contain;
-}
-
-.toast {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-16px);
-  background: var(--text-main);
-  color: #ffffff;
-  padding: 9px 18px;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 100;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* ==========================================================================
-   Desktop Responsive Scaling (Mobile < 768px remains untouched)
-   ========================================================================== */
-@media (min-width: 768px) {
-
-  .invitation-shell,
-  .veil-particles {
-    max-width: 640px;
+  .hero {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
   }
 
   .hero-media {
-    height: 72dvh;
-    min-height: 520px;
-    max-height: 680px;
+    position: relative;
+    width: 100%;
+    height: 68dvh;
+    min-height: 460px;
+    max-height: 570px;
+    overflow: hidden;
+    background: #f5f3ef;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transform: scale(1.03);
+    animation: heroSubtleZoom 14s ease-out forwards;
+  }
+
+  @keyframes heroSubtleZoom {
+    from {
+      transform: scale(1.06);
+    }
+
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* White veil fade at the bottom of the hero photo */
+  .hero-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0) 35%,
+        rgba(255, 255, 255, 0.72) 76%,
+        #ffffff 100%);
+    pointer-events: none;
+  }
+
+  .hero-top-tag {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-overlay-content {
+    position: relative;
+    margin-top: -96px;
+    padding: 0 24px 32px;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .hero-save-date {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
   }
 
   .hero-couple {
-    font-size: 3.2rem;
+    font-family: var(--font-script);
+    font-size: clamp(2.2rem, 8.5vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text-main);
+    margin-bottom: 8px;
   }
 
+  .hero-couple .amp {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin: 0 4px;
+  }
+
+  .hero-date-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+  }
+
+  .hero-date-line::before,
+  .hero-date-line::after {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--accent-soft);
+  }
+
+  .hero-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* ==========================================================================
+   Common Section Styling & Buttons
+   ========================================================================== */
   .section {
-    padding: 52px 44px;
+    padding: 44px 22px;
+    position: relative;
+  }
+
+  .section-soft {
+    background-color: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Subtle pleated white veil texture via pure CSS gradients */
+  .section-veil {
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(ellipse at 15% 10%, rgba(236, 230, 220, 0.35), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(236, 230, 220, 0.3), transparent 55%);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .section-kicker {
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+    text-transform: uppercase;
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 10px auto 0;
+    width: 140px;
+  }
+
+  .divider-ornament span {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn:active {
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--text-main);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(43, 41, 39, 0.14);
+  }
+
+  .btn-primary:hover {
+    background-color: #1a1817;
+  }
+
+  .btn-outline {
+    background-color: #ffffff;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+  }
+
+  .btn-sm {
+    padding: 8px 16px;
+    font-size: 0.78rem;
+  }
+
+  /* ==========================================================================
+   Section 2: Family & Announcement (MAUTRANGVOAN 2-col + Portrait)
+   ========================================================================== */
+  .families-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 12px;
+    align-items: start;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .families-divider {
+    width: 1px;
+    height: 100%;
+    min-height: 76px;
+    background: var(--border);
+  }
+
+  .family-side-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .family-parents {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+  }
+
+  .family-address {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .announce-box {
+    text-align: center;
+    padding: 24px 18px;
+    background: var(--bg-soft);
+    /* border: 1px solid var(--border); */
+    border-radius: var(--radius-lg);
+  }
+
+  .announce-lead {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .announce-names {
+    font-family: var(--font-script);
+    font-size: 2.35rem;
+    color: var(--text-main);
+    line-height: 1.15;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .announce-names .name-groom {
+    align-self: flex-start;
+    text-align: left;
+  }
+
+  .announce-names .name-amp {
+    align-self: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .announce-names .name-bride {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .announce-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .featured-frame {
+    margin-top: 22px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 6px solid #ffffff;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .featured-frame img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  /* ==========================================================================
+   Section 3: Ceremony & Reception Cards (Chungdoi Stacked Date Style)
+   ========================================================================== */
+  .event-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+
+  .event-card+.event-card {
+    margin-top: 16px;
+  }
+
+  .event-badge {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    margin-bottom: 14px;
+  }
+
+  .event-time {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .stacked-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 12px 0;
+  }
+
+  .stacked-date .side {
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-width: 82px;
+  }
+
+  .stacked-date .day-num {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-main);
+  }
+
+  .event-lunar {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .event-venue {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .event-venue-note {
+    font-size: 0.76rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+
+  /* ==========================================================================
+   Section 4: 3D Coverflow Album (Chungdoi Style)
+   ========================================================================== */
+  .coverflow-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 10px 0 18px;
   }
 
   .coverflow-stage {
-    height: 410px;
+    position: relative;
+    height: 360px;
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y;
+    user-select: none;
   }
 
   .coverflow-slide {
-    width: 265px;
-    height: 375px;
+    position: absolute;
+    width: 230px;
+    height: 330px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 5px solid #ffffff;
+    box-shadow: 0 14px 32px rgba(43, 41, 39, 0.14);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.48s ease,
+      filter 0.48s ease;
+    will-change: transform, opacity;
+    cursor: pointer;
   }
 
+  .coverflow-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .coverflow-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    color: var(--text-main);
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .coverflow-nav:active {
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  .coverflow-prev {
+    left: 6px;
+  }
+
+  .coverflow-next {
+    right: 6px;
+  }
+
+  .coverflow-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .coverflow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #dcd6cd;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .coverflow-dot.active {
+    width: 22px;
+    background: var(--text-main);
+  }
+
+  /* ==========================================================================
+   Section 5: Calendar & Add to Calendar + RSVP CTA (Chungdoi Style)
+   ========================================================================== */
+  .calendar-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 6px 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .calendar-month {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .calendar-year {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .cal-weekday {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-light);
+    padding-bottom: 6px;
+  }
+
+  .cal-day {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    color: var(--text-main);
+    position: relative;
+  }
+
+  .cal-day.muted {
+    color: #ccc6bd;
+  }
+
+  .cal-day.is-wedding {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .cal-day.is-wedding::before {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: var(--text-main);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .cal-day.is-wedding span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .calendar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* ==========================================================================
+   Section 6: Map & Venue (Chungdoi Style)
+   ========================================================================== */
   .map-frame {
-    height: 280px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #f5f3ef;
+    height: 220px;
+    margin: 16px 0;
   }
 
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ==========================================================================
+   Section 7: Dress Code & Timeline (Chungdoi Style)
+   ========================================================================== */
+  .dresscode-swatches {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .swatch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .swatch-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .timeline-list {
+    position: relative;
+    max-width: 320px;
+    margin: 0 auto;
+    padding-left: 24px;
+  }
+
+  .timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -22px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--accent);
+  }
+
+  .timeline-time {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .timeline-label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  /* ==========================================================================
+   Section 8: Guestbook (Sổ Lưu Bút)
+   ========================================================================== */
+  .form-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    margin-bottom: 10px;
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+
+  textarea.input-field {
+    min-height: 82px;
+    resize: vertical;
+  }
+
+  .form-row-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .wishes-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .wish-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .wish-author {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2px;
+  }
+
+  .wish-text {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  /* ==========================================================================
+   Section 9: Gift Box (Hộp Quà Mừng)
+   ========================================================================== */
+  .gift-box-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .gift-box-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(43, 41, 39, 0.08);
+  }
+
+  .gift-icon-wrap {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+
+  /* ==========================================================================
+   Footer
+   ========================================================================== */
+  .footer {
+    padding: 40px 24px 90px;
+    text-align: center;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-thanks {
+    font-family: var(--font-script);
+    font-size: 2.3rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .footer-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ==========================================================================
+   Floating Controls (Music, Auto-Scroll, Scroll Top)
+   ========================================================================== */
   .floating-left {
-    left: max(18px, calc(50% - 376px));
+    position: fixed;
+    bottom: 14px;
+    left: max(12px, calc(50% - 274px));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .floating-right {
-    right: max(18px, calc(50% - 376px));
+    position: fixed;
+    bottom: 14px;
+    right: max(12px, calc(50% - 274px));
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-}
+
+  .fab {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    transition: transform 0.18s ease, background-color 0.2s ease;
+  }
+
+  .fab:active {
+    transform: scale(0.92);
+  }
+
+  .fab.is-active {
+    background: var(--text-main);
+    color: #ffffff;
+    border-color: var(--text-main);
+  }
+
+  .fab.fab-music {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .fab.fab-music.is-active {
+    background: transparent;
+  }
+
+  .fab.fab-music img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  /* Equalizer bars for music button */
+  .eq-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 14px;
+  }
+
+  .eq-bars span {
+    width: 2.5px;
+    height: 5px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+
+  .fab.is-playing .eq-bars span {
+    animation: eqBounce 0.9s ease-in-out infinite alternate;
+  }
+
+  .fab.is-playing .eq-bars span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .fab.is-playing .eq-bars span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes eqBounce {
+    0% {
+      height: 4px;
+    }
+
+    100% {
+      height: 14px;
+    }
+  }
+
+  /* ==========================================================================
+   Native <dialog> Modals (RSVP, Gift QR, Lightbox)
+   ========================================================================== */
+  dialog.modal {
+    margin: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    width: min(92vw, 390px);
+    background: #ffffff;
+    color: var(--text-main);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  }
+
+  dialog.modal::backdrop {
+    background: rgba(25, 23, 21, 0.45);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .modal-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .qr-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    background: var(--bg-soft);
+  }
+
+  .qr-card img {
+    width: 120px;
+    height: 120px;
+    margin: 8px auto;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 4px;
+  }
+
+  .qr-role {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .qr-bank {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    word-break: break-all;
+  }
+
+  .qr-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .qr-actions .btn {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 0.74rem;
+  }
+
+  dialog.lightbox {
+    margin: auto;
+    border: none;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 90dvh;
+    padding: 0;
+    overflow: visible;
+  }
+
+  dialog.lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+  }
+
+  dialog.lightbox img {
+    max-height: 84dvh;
+    max-width: 92vw;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: var(--text-main);
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ==========================================================================
+   Desktop Responsive Scaling (Mobile < 768px remains untouched)
+   ========================================================================== */
+  @media (min-width: 768px) {
+
+    .invitation-shell,
+    .veil-particles {
+      max-width: 640px;
+    }
+
+    .hero-media {
+      height: 72dvh;
+      min-height: 520px;
+      max-height: 680px;
+    }
+
+    .hero-couple {
+      font-size: 3.2rem;
+    }
+
+    .section {
+      padding: 52px 44px;
+    }
+
+    .coverflow-stage {
+      height: 410px;
+    }
+
+    .coverflow-slide {
+      width: 265px;
+      height: 375px;
+    }
+
+    .map-frame {
+      height: 280px;
+    }
+
+    .floating-left {
+      left: max(18px, calc(50% - 376px));
+    }
+
+    .floating-right {
+      right: max(18px, calc(50% - 376px));
+    }
+  }
