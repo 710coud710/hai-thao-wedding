@@ -532,7 +532,31 @@ a {
   font-family: var(--font-script);
   font-size: 2.35rem;
   color: var(--text-main);
-  line-height: 1.2;
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.announce-names .name-groom {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.announce-names .name-amp {
+  align-self: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.announce-names .name-bride {
+  align-self: flex-end;
+  text-align: right;
 }
 
 .announce-sub {
@@ -632,6 +656,14 @@ a {
   font-weight: 500;
   color: var(--text-main);
 }
+
+.event-venue-note {
+  font-size: 0.76rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
 
 /* ==========================================================================
    Section 4: 3D Coverflow Album (Chungdoi Style)

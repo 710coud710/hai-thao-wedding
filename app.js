@@ -263,6 +263,39 @@
   }
 
   function initMusicAndHeroStart() {
+    if (!musicEl) return;
+
+    const syncMusicUi = (playing) => {
+      musicBtn?.classList.toggle('is-playing', playing);
+      musicBtn?.classList.toggle('is-active', playing);
+    };
+
+    const tryAutoplay = () => {
+      musicEl.play()
+        .then(() => {
+          syncMusicUi(true);
+        })
+        .catch(() => {
+          syncMusicUi(false);
+          // Fallback: if browser blocks unmuted autoplay, unlock on first valid gesture
+          const events = ['click', 'touchend', 'pointerdown', 'keydown'];
+          const unlockOnGesture = (e) => {
+            if (e.target.closest('#musicBtn')) return;
+            musicEl.play()
+              .then(() => {
+                syncMusicUi(true);
+                events.forEach((evt) => document.removeEventListener(evt, unlockOnGesture));
+              })
+              .catch(() => {});
+          };
+          events.forEach((evt) => {
+            document.addEventListener(evt, unlockOnGesture, { passive: true });
+          });
+        });
+    };
+
+    tryAutoplay();
+
     musicBtn?.addEventListener('click', () => toggleMusic(false));
 
     document.getElementById('startJourneyBtn')?.addEventListener('click', () => {

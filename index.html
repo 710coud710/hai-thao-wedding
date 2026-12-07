@@ -69,19 +69,23 @@
                 <div>
                     <p class="family-side-label">Nhà Trai</p>
                     <p class="family-parents">Ông Lương Thế Tài<br />Bà Ma Thị Na</p>
-                    <p class="family-address">Định Hóa, Thái Nguyên</p>
+                    <p class="family-address">Bãi Á, Định Hóa, Thái Nguyên</p>
                 </div>
                 <div class="families-divider" aria-hidden="true"></div>
                 <div>
                     <p class="family-side-label">Nhà Gái</p>
-                    <p class="family-parents">Ông Lý Văn A<br />Bà Phạm Thị B</p>
-                    <p class="family-address">Định Hóa, Thái Nguyên</p>
+                    <p class="family-parents">Ông Lý Mạnh Dũng<br />Bà Ma Thị Phương</p>
+                    <p class="family-address">Đoàn Kết, Phượng Tiến, Thái Nguyên</p>
                 </div>
             </div>
 
             <div class="announce-box reveal">
                 <p class="announce-lead">Trân trọng báo tin lễ thành hôn của</p>
-                <h2 class="announce-names">Thế Hải &amp; Thanh Thảo</h2>
+                <h2 class="announce-names">
+                    <span class="name-groom">Thế Hải</span>
+                    <span class="name-amp">&amp;</span>
+                    <span class="name-bride">Thanh Thảo</span>
+                </h2>
                 <!-- <p class="announce-sub">Sự hiện diện của quý khách là niềm vinh hạnh lớn của gia đình chúng tôi</p> -->
             </div>
 
@@ -102,26 +106,28 @@
 
             <article class="event-card reveal">
                 <span class="event-badge">Lễ Vu Quy</span>
-                <p class="event-time">09:00 Sáng</p>
+                <p class="event-time">16:30 Chiều</p>
                 <div class="stacked-date">
-                    <span class="side">Chủ Nhật</span>
-                    <span class="day-num">20</span>
+                    <span class="side">Thứ 7</span>
+                    <span class="day-num">19</span>
                     <span class="side">Tháng 12 · 2026</span>
                 </div>
-                <p class="event-lunar">(Nhằm ngày 06 tháng 11 năm Bính Ngọ)</p>
-                <p class="event-venue">Tại Tư Gia Nhà Gái — Đồng Màn, Định Hóa, Thái Nguyên</p>
+                <p class="event-lunar">(Tức ngày 11 tháng 11 năm Bính Ngọ)</p>
+                <p class="event-venue">Tại Tư Gia Nhà Gái — Xóm Đoàn Kết, Xã Phượng Tiến, Tỉnh Thái Nguyên</p>
+                <p class="event-venue-note">(Xóm Tả, Xã Tân Dương, Huyện Định Hóa, Tỉnh Thái Nguyên Cũ)</p>
             </article>
 
             <article class="event-card reveal">
                 <span class="event-badge">Lễ Thành Hôn</span>
-                <p class="event-time">12:00 Trưa</p>
+                <p class="event-time">16:00 Chiều</p>
                 <div class="stacked-date">
                     <span class="side">Chủ Nhật</span>
                     <span class="day-num">20</span>
                     <span class="side">Tháng 12 · 2026</span>
                 </div>
-                <p class="event-lunar">(Nhằm ngày 06 tháng 11 năm Bính Ngọ)</p>
-                <p class="event-venue">Tại Tư Gia Nhà Trai — Đồng Màn, Định Hóa, Thái Nguyên</p>
+                <p class="event-lunar">(Tức ngày 12 tháng 11 năm Bính Ngọ)</p>
+                <p class="event-venue">Tại Tư Gia Nhà Trai — Xóm Bãi Á, Xã Định Hóa, Tỉnh Thái Nguyên</p>
+                <p class="event-venue-note">(Xóm Bãi Á, Xã Định Hóa, Huyện Định Hóa, Tỉnh Thái Nguyên Cũ)</p>
             </article>
 
 
@@ -230,6 +236,34 @@
         </section>
 
         <!-- ================================================================
+         8. SỔ LƯU BÚT (Chungdoi style)
+         ================================================================ -->
+        <section class="section section-veil">
+            <header class="section-header reveal">
+                <p class="section-kicker">Guestbook</p>
+                <h2 class="section-title">Sổ Lưu Bút</h2>
+                <div class="divider-ornament"><span></span>✦<span></span></div>
+            </header>
+
+            <div class="form-card reveal">
+                <form id="wishForm">
+                    <input type="text" id="wishName" class="input-field" placeholder="Tên của bạn *" required />
+                    <textarea id="wishContent" class="input-field"
+                        placeholder="Gửi lời chúc tốt đẹp đến cô dâu &amp; chú rể *" required></textarea>
+                    <div class="form-row-actions">
+                        <button type="button" id="suggestWishBtn" class="btn btn-outline btn-sm">
+                            ✨ Gợi ý lời chúc
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Gửi lời chúc
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="wishes-list reveal" id="wishesList"></div>
+        </section>
+        <!-- ================================================================
          9. HỘP QUÀ MỪNG (Chungdoi style)
          ================================================================ -->
         <section class="section section-soft">
@@ -291,8 +325,8 @@
         </button>
     </div>
 
-    <!-- Audio (preload="none" để không làm nặng lúc mới mở trang) -->
-    <audio id="bgMusic" preload="none" loop src="./assets/music.m4a"></audio>
+    <!-- Audio (preload="auto" + autoplay; nếu trình duyệt chặn sẽ tự phát ở tương tác đầu tiên) -->
+    <audio id="bgMusic" preload="auto" autoplay loop src="./assets/music.m4a"></audio>
 
     <!-- ================================================================
        MODALS (Native <dialog> siêu nhẹ)
