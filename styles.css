@@ -281,6 +281,14 @@ a {
   transition-delay: 0.68s;
 }
 
+.reveal-stagger.is-visible>*:nth-child(7) {
+  transition-delay: 0.78s;
+}
+
+.reveal-stagger.is-visible>*:nth-child(8) {
+  transition-delay: 0.88s;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .reveal,
@@ -900,13 +908,52 @@ a {
 /* ==========================================================================
    Section 6: Map & Venue (Chungdoi Style)
    ========================================================================== */
+.location-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.location-time {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.location-date {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.location-venue {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.location-address {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
 .map-frame {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
   background: #f5f3ef;
   height: 220px;
-  margin: 16px 0;
+  margin: 18px 0;
 }
 
 .map-frame iframe {

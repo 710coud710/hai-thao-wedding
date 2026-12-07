@@ -154,13 +154,13 @@
   }
 
   /* ========================================================================
-     3. Calendar Renderer (Tháng 12 / 2026 - Highlight ngày 20)
+     3. Calendar Renderer (Tháng 12 / 2026 - Highlight ngày 19 & 20)
      ======================================================================== */
   function initCalendar() {
     const grid = document.getElementById('calendarGrid');
     const year = 2026;
     const monthIndex = 11; // 0-based: 11 = December
-    const weddingDay = 20;
+    const weddingDays = [19, 20];
 
     // Convert JS getDay() (0=Sun..6=Sat) to Mon-first index (0=Mon..6=Sun)
     const firstWeekday = (new Date(year, monthIndex, 1).getDay() + 6) % 7;
@@ -174,7 +174,7 @@
 
     for (let d = 1; d <= daysInMonth; d++) {
       const cell = document.createElement('div');
-      cell.className = 'cal-day' + (d === weddingDay ? ' is-wedding' : '');
+      cell.className = 'cal-day' + (weddingDays.includes(d) ? ' is-wedding' : '');
       cell.innerHTML = `<span>${d}</span>`;
       grid.appendChild(cell);
     }
