@@ -190,11 +190,10 @@
 
   function setAutoScroll(active) {
     if (active && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      showToast('Thiết bị đang bật chế độ giảm chuyển động');
       return;
     }
     isAutoScrolling = active;
-    autoScrollBtn.classList.toggle('is-active', active);
+    autoScrollBtn?.classList.toggle('is-active', active);
     if (active) {
       lastFrameTime = performance.now();
       requestAnimationFrame(autoScrollStep);
@@ -218,57 +217,74 @@
   }
 
   function initAutoScrollControls() {
-    autoScrollBtn.addEventListener('click', () => {
-      setAutoScroll(!isAutoScrolling);
-    });
+    let userInteracted = false;
 
-    // Pause immediately when guest manually scrolls or touches screen
+    const markInteracted = () => {
+      userInteracted = true;
+      if (isAutoScrolling) setAutoScroll(false);
+    };
+
+    // Start auto-scroll automatically after 2s if the user hasn't interacted yet
+    const idleTimer = setTimeout(() => {
+      if (!userInteracted) {
+        setAutoScroll(true);
+      }
+    }, 2000);
+
     window.addEventListener('wheel', (e) => {
-      if (isAutoScrolling && Math.abs(e.deltaY) >= 30) setAutoScroll(false);
-    }, { passive: true });
-
-    window.addEventListener('touchstart', (e) => {
-      if (isAutoScrolling && !e.target.closest('#autoScrollBtn, #startJourneyBtn')) {
-        setAutoScroll(false);
+      if (Math.abs(e.deltaY) >= 20) {
+        clearTimeout(idleTimer);
+        markInteracted();
       }
     }, { passive: true });
 
-    document.getElementById('scrollTopBtn').addEventListener('click', () => {
-      setAutoScroll(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    window.addEventListener('touchstart', (e) => {
+      if (!e.target.closest('#musicBtn')) {
+        clearTimeout(idleTimer);
+        markInteracted();
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', () => {
+      clearTimeout(idleTimer);
+      markInteracted();
+    }, { passive: true });
   }
 
   /* ========================================================================
-     5. Background Music Player (preload="none")
+     5. Background Music Player
      ======================================================================== */
   const musicEl = document.getElementById('bgMusic');
   const musicBtn = document.getElementById('musicBtn');
+  const playIcon = document.getElementById('play-icon');
+  const pauseIcon = document.getElementById('pause-icon');
+
+  function syncMusicUi(playing) {
+    musicBtn?.classList.toggle('is-playing', playing);
+    musicBtn?.classList.toggle('is-active', playing);
+    if (playIcon) playIcon.style.display = playing ? 'none' : 'block';
+    if (pauseIcon) pauseIcon.style.display = playing ? 'block' : 'none';
+  }
 
   function toggleMusic(forcePlay = false) {
     if (!forcePlay && !musicEl.paused) {
       musicEl.pause();
-      musicBtn.classList.remove('is-playing', 'is-active');
+      syncMusicUi(false);
       return;
     }
 
     musicEl.play()
       .then(() => {
-        musicBtn.classList.add('is-playing', 'is-active');
+        syncMusicUi(true);
       })
       .catch(() => {
-        musicBtn.classList.remove('is-playing', 'is-active');
+        syncMusicUi(false);
         showToast('Không thể phát nhạc nền, hãy kiểm tra file nhạc');
       });
   }
 
   function initMusicAndHeroStart() {
     if (!musicEl) return;
-
-    const syncMusicUi = (playing) => {
-      musicBtn?.classList.toggle('is-playing', playing);
-      musicBtn?.classList.toggle('is-active', playing);
-    };
 
     const tryAutoplay = () => {
       musicEl.play()

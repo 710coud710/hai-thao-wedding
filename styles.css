@@ -1111,6 +1111,25 @@ textarea.input-field {
   border-color: var(--text-main);
 }
 
+.fab.fab-music {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.fab.fab-music.is-active {
+  background: transparent;
+}
+
+.fab.fab-music img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
 /* Equalizer bars for music button */
 .eq-bars {
   display: flex;

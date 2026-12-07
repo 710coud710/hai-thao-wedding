@@ -69,13 +69,13 @@
                 <div>
                     <p class="family-side-label">Nhà Trai</p>
                     <p class="family-parents">Ông Lương Thế Tài<br />Bà Ma Thị Na</p>
-                    <p class="family-address">Bãi Á, Định Hóa, Thái Nguyên</p>
+                    <!-- <p class="family-address">Bãi Á, Định Hóa, Thái Nguyên</p> -->
                 </div>
                 <div class="families-divider" aria-hidden="true"></div>
                 <div>
                     <p class="family-side-label">Nhà Gái</p>
                     <p class="family-parents">Ông Lý Mạnh Dũng<br />Bà Ma Thị Phương</p>
-                    <p class="family-address">Đoàn Kết, Phượng Tiến, Thái Nguyên</p>
+                    <!-- <p class="family-address">Đoàn Kết, Phượng Tiến, Thái Nguyên</p> -->
                 </div>
             </div>
 
@@ -301,27 +301,14 @@
     </main>
 
     <!-- ================================================================
-       FLOATING CONTROLS (Nhạc nền, Auto-Scroll, Lên đầu trang)
+       FLOATING CONTROLS (Nhạc nền)
        ================================================================ -->
     <div class="floating-left">
-        <button type="button" class="fab" id="musicBtn" aria-label="Bật / Tắt nhạc nền" title="Nhạc nền">
-            <div class="eq-bars">
-                <span></span><span></span><span></span>
-            </div>
-        </button>
-    </div>
-
-    <div class="floating-right">
-        <button type="button" class="fab" id="autoScrollBtn" aria-label="Bật / Tắt cuộn tự động" title="Cuộn tự động">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="7 13 12 18 17 13"></polyline>
-                <polyline points="7 6 12 11 17 6"></polyline>
-            </svg>
-        </button>
-        <button type="button" class="fab" id="scrollTopBtn" aria-label="Lên đầu trang" title="Lên đầu trang">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="18 15 12 9 6 15"></polyline>
-            </svg>
+        <button type="button" class="fab fab-music" id="musicBtn" aria-label="Bật / Tắt nhạc nền" title="Nhạc nền">
+            <!-- PNG khi NHẠC TẮT -->
+            <img id="play-icon" src="https://content.pancake.vn/1/02/d4/a7/88/fef5132f979892c1778a688f2039942fc24b396b332750179775f87e-w:200-h:200-l:8183-t:image/png.png" alt="Play" width="44" height="44" decoding="async" loading="lazy" style="display: block;">
+            <!-- GIF khi NHẠC BẬT -->
+            <img id="pause-icon" src="https://content.pancake.vn/1/31/08/c9/52/c9f574ca2fa8481e1c8c657100583ddfbf47e33427d480a7dc32e788-w:200-h:200-l:242141-t:image/gif.gif" alt="Pause" width="44" height="44" decoding="async" loading="lazy" style="display: none;">
         </button>
     </div>
 
