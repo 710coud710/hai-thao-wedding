@@ -374,8 +374,14 @@
         </div>
     </dialog>
 
-    <dialog class="lightbox" id="lightboxModal">
-        <img id="lightboxImg" src="" alt="Xem ảnh phóng to" />
+    <dialog class="lightbox" id="lightboxModal" aria-label="Xem ảnh cưới">
+        <div class="lb-stage" id="lightboxStage">
+            <div class="lb-track" id="lightboxTrack"></div>
+        </div>
+        <div class="lb-counter" id="lightboxCounter"></div>
+        <button type="button" class="lb-btn lb-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+        <button type="button" class="lb-btn lb-nav lb-prev" id="lightboxPrev" aria-label="Ảnh trước">&#8249;</button>
+        <button type="button" class="lb-btn lb-nav lb-next" id="lightboxNext" aria-label="Ảnh tiếp theo">&#8250;</button>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

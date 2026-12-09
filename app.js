@@ -68,9 +68,6 @@
     const dotsContainer = document.getElementById('coverflowDots');
     const prevBtn = document.getElementById('prevSlide');
     const nextBtn = document.getElementById('nextSlide');
-    const lightbox = document.getElementById('lightboxModal');
-    const lightboxImg = document.getElementById('lightboxImg');
-
     let activeIndex = 0;
     const total = slides.length;
 
@@ -121,12 +118,15 @@
       render();
     }
 
+    const lightbox = initLightbox(
+      slides.map((s) => s.querySelector('img')),
+      (idx) => goTo(idx) // đồng bộ album theo ảnh đang xem khi đóng lightbox
+    );
+
     slides.forEach((slide, idx) => {
       slide.addEventListener('click', () => {
         if (idx === activeIndex) {
-          const img = slide.querySelector('img');
-          lightboxImg.src = img.currentSrc || img.src;
-          lightbox.showModal();
+          lightbox.open(idx);
         } else {
           goTo(idx);
         }
@@ -149,8 +149,180 @@
       }
     }, { passive: true });
 
-    lightbox.addEventListener('click', () => lightbox.close());
     render();
+  }
+
+  /* ------------------------------------------------------------------------
+     Lightbox: vuốt ngang chuyển ảnh, vuốt xuống / chạm nền / Esc để đóng
+     ------------------------------------------------------------------------ */
+  function initLightbox(images, onClose) {
+    const dialog = document.getElementById('lightboxModal');
+    const stage = document.getElementById('lightboxStage');
+    const track = document.getElementById('lightboxTrack');
+    const counter = document.getElementById('lightboxCounter');
+    const total = images.length;
+    const CLOSE_MS = 320;
+
+    let index = 0;
+    let closing = false;
+
+    // Dựng sẵn các slide
+    const lbImgs = images.map((src) => {
+      const slide = document.createElement('div');
+      slide.className = 'lb-slide';
+      const img = document.createElement('img');
+      img.alt = src.alt || '';
+      img.draggable = false;
+      img.decoding = 'async';
+      slide.appendChild(img);
+      track.appendChild(slide);
+      return img;
+    });
+
+    function ensureLoaded(i) {
+      const img = lbImgs[i];
+      if (img && !img.src) img.src = images[i].currentSrc || images[i].src;
+    }
+
+    function setTrack(dx = 0, animate = true) {
+      track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translate3d(calc(${-index * 100}% + ${dx}px), 0, 0)`;
+    }
+
+    function update(animate = true) {
+      setTrack(0, animate);
+      counter.textContent = `${index + 1} / ${total}`;
+      dialog.classList.toggle('is-first', index === 0);
+      dialog.classList.toggle('is-last', index === total - 1);
+      [index - 1, index, index + 1].forEach(ensureLoaded);
+    }
+
+    function go(i) {
+      index = Math.max(0, Math.min(total - 1, i));
+      update(true);
+    }
+
+    function open(i) {
+      index = i;
+      closing = false;
+      update(false);
+      stage.style.transform = '';
+      dialog.style.removeProperty('--lb-bg');
+      document.documentElement.classList.add('lb-lock');
+      dialog.showModal();
+      void dialog.offsetWidth; // ép trình duyệt áp trạng thái ban đầu để hiệu ứng mở chạy
+      dialog.classList.add('is-open');
+    }
+
+    function close(fromSwipe = false) {
+      if (closing || !dialog.open) return;
+      closing = true;
+      dialog.classList.remove('is-open');
+      stage.style.transition = '';
+      // Vuốt xuống: ảnh tiếp tục trôi xuống; còn lại: thu nhỏ nhẹ về vị trí cũ
+      stage.style.transform = fromSwipe
+        ? `translate3d(0, ${Math.round(window.innerHeight * 0.5)}px, 0) scale(0.8)`
+        : '';
+      setTimeout(() => {
+        dialog.close();
+        document.documentElement.classList.remove('lb-lock');
+        closing = false;
+        onClose?.(index);
+      }, CLOSE_MS);
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', () => close());
+    document.getElementById('lightboxPrev').addEventListener('click', () => go(index - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => go(index + 1));
+
+    // Esc → đóng có hiệu ứng thay vì đóng ngay
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(index - 1);
+      else if (e.key === 'ArrowRight') go(index + 1);
+    });
+
+    // Kéo / vuốt bằng pointer events (chạy cả cảm ứng lẫn chuột)
+    let drag = null;
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (closing || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      drag = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        t: performance.now(),
+        dx: 0,
+        dy: 0,
+        axis: null,
+        target: e.target
+      };
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag.dx = e.clientX - drag.x;
+      drag.dy = e.clientY - drag.y;
+
+      if (!drag.axis) {
+        if (Math.abs(drag.dx) < 8 && Math.abs(drag.dy) < 8) return;
+        drag.axis = Math.abs(drag.dx) > Math.abs(drag.dy) ? 'x' : 'y';
+      }
+
+      if (drag.axis === 'x') {
+        // Lực cản ở ảnh đầu / cuối
+        const atEdge = (index === 0 && drag.dx > 0) || (index === total - 1 && drag.dx < 0);
+        setTrack(atEdge ? drag.dx * 0.3 : drag.dx, false);
+      } else {
+        const dy = Math.max(0, drag.dy);
+        const progress = Math.min(dy / 300, 1);
+        stage.style.transition = 'none';
+        stage.style.transform = `translate3d(0, ${dy}px, 0) scale(${1 - progress * 0.15})`;
+        dialog.style.setProperty('--lb-bg', String(0.92 * (1 - progress)));
+      }
+    });
+
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { dx, dy, axis, target } = drag;
+      const dt = Math.max(1, performance.now() - drag.t);
+      drag = null;
+
+      if (!axis) {
+        // Chạm nhẹ vào vùng nền (không phải ảnh) → đóng
+        if (e.type === 'pointerup' && target.tagName !== 'IMG') close();
+        return;
+      }
+
+      if (axis === 'x') {
+        const width = stage.clientWidth;
+        const fast = Math.abs(dx) / dt > 0.45;
+        if (Math.abs(dx) > width * 0.18 || (fast && Math.abs(dx) > 30)) {
+          go(index + (dx < 0 ? 1 : -1));
+        } else {
+          update(true);
+        }
+      } else {
+        const fast = dy / dt > 0.5;
+        if (dy > 110 || (fast && dy > 40)) {
+          close(true);
+        } else {
+          stage.style.transition = '';
+          stage.style.transform = '';
+          dialog.style.removeProperty('--lb-bg');
+        }
+      }
+    }
+
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    return { open, close };
   }
 
   /* ========================================================================
@@ -383,10 +555,14 @@
   }
 
   /* ========================================================================
-     7. Guestbook (Sổ lưu bút với localStorage & Gợi ý lời chúc)
+     7. Guestbook (Sổ lưu bút lưu vào Google Sheet qua Apps Script & Gợi ý lời chúc)
      ======================================================================== */
+  // Dán Web app URL sau khi deploy apps-script/Code.gs
+  const WISHES_API_URL = 'https://script.google.com/macros/s/AKfycbwTRf_05hi9bJ2DKOHZiWIODF_tuOeM9ZoAbO6NzndGevNPOrOhZmI8KL3l0n2AqS1f/exec';
+
+
+
   function initGuestbook() {
-    const STORAGE_KEY = 'wedding_wishes_v1';
     const listEl = document.getElementById('wishesList');
     const form = document.getElementById('wishForm');
     if (!listEl || !form) return;
@@ -397,20 +573,33 @@
     const sampleSuggestions = [
       'Chúc hai bạn trăm năm hạnh phúc, mãi luôn yêu thương và đồng hành cùng nhau trên mọi chặng đường!',
       'Chúc mừng ngày trọng đại của Thế Hải & Thanh Thảo! Chúc gia đình nhỏ luôn tràn ngập tiếng cười.',
-      'Happy Wedding! Chúc hai bạn sớm có tin vui và luôn giữ mãi ngọn lửa ấm áp như ngày hôm nay.'
+      'Happy Wedding! Chúc hai bạn sớm có tin vui và luôn giữ mãi ngọn lửa ấm áp như ngày hôm nay.',
+      'Chúc Hải & Thảo bách niên giai lão, sắt son một lòng, cùng nhau xây dựng tổ ấm thật viên mãn.',
+      'Chúc cô dâu chú rể mãi hạnh phúc như ngày hôm nay, cùng nắm tay nhau đi qua mọi thăng trầm của cuộc sống.',
+      'Chúc mừng hạnh phúc! Mong hai bạn luôn thấu hiểu, sẻ chia và yêu thương nhau nhiều hơn mỗi ngày.',
+      'Chúc hai bạn có một đám cưới thật đẹp, một cuộc hôn nhân thật bền và một gia đình thật ấm êm.',
+      'Từ nay đã có đôi có cặp rồi nhé! Chúc vợ chồng son sớm đón thiên thần nhỏ thật xinh xắn.',
+      'Chúc mừng hai bạn đã tìm thấy một nửa của mình. Chúc cho tình yêu ấy mãi ngọt ngào và vững bền theo năm tháng.',
+      'Chúc gia đình nhỏ luôn đầy ắp tiếng cười, sức khỏe dồi dào, công việc thuận lợi và tài lộc đủ đầy.',
+      'Chúc Thế Hải & Thanh Thảo hạnh phúc trọn đời, mãi là chỗ dựa vững chắc cho nhau trong mọi hoàn cảnh.',
+      'Congratulations on your wedding! Wishing you a lifetime of love, laughter and happiness together.',
+      'Chúc mừng hai em nên duyên vợ chồng. Chúc hai em thuận vợ thuận chồng, tát biển Đông cũng cạn!'
     ];
 
-    const defaultWishes = [
-      // { name: 'Anh Tuấn & Chị Lan', text: 'Chúc hai em trăm năm hạnh phúc, bên nhau trọn đời!' },
-      // { name: 'Nhóm bạn Đại học', text: 'Quá đẹp đôi! Hẹn gặp hai bạn tại White Palace ngày 20/12 nhé!' }
-    ];
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const apiReady = !WISHES_API_URL.includes('PASTE_DEPLOYMENT_ID_HERE');
 
-    function loadWishes() {
+    async function loadWishes() {
+      if (!apiReady) return;
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        return Array.isArray(saved) && saved.length ? saved : defaultWishes;
-      } catch {
-        return defaultWishes;
+        const res = await fetch(WISHES_API_URL);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.wishes)) {
+          wishes = data.wishes;
+          renderWishes(wishes);
+        }
+      } catch (err) {
+        console.warn('Không tải được lời chúc:', err);
       }
     }
 
@@ -430,8 +619,8 @@
       });
     }
 
-    let wishes = loadWishes();
-    renderWishes(wishes);
+    let wishes = [];
+    loadWishes();
 
     let suggestIdx = 0;
     suggestBtn.addEventListener('click', () => {
@@ -439,21 +628,41 @@
       suggestIdx++;
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = nameInput.value.trim();
       const text = contentInput.value.trim();
       if (!name || !text) return;
 
-      wishes = [{ name, text }, ...wishes];
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-      } catch {
-        // Ignore storage quota errors
+      if (!apiReady) {
+        showToast('Chưa cấu hình Google Sheet (WISHES_API_URL).');
+        return;
       }
-      renderWishes(wishes);
-      form.reset();
-      showToast('Đã gửi lời chúc thành công!');
+
+      submitBtn.disabled = true;
+      const oldLabel = submitBtn.textContent;
+      submitBtn.textContent = 'Đang gửi...';
+      try {
+        // text/plain để tránh CORS preflight (Apps Script không hỗ trợ OPTIONS)
+        const res = await fetch(WISHES_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, text })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Gửi thất bại');
+
+        wishes = [{ name, text }, ...wishes];
+        renderWishes(wishes);
+        form.reset();
+        showToast('Đã gửi lời chúc thành công!');
+      } catch (err) {
+        console.error(err);
+        showToast('Gửi lời chúc thất bại, vui lòng thử lại!');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldLabel;
+      }
     });
   }
 
