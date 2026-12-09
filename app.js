@@ -622,10 +622,22 @@
     let wishes = [];
     loadWishes();
 
-    let suggestIdx = 0;
+    // Random kiểu "xáo bài": hiện hết các mẫu rồi mới lặp lại, không trùng 2 lần liền nhau
+    let suggestBag = [];
+    let lastSuggestion = null;
     suggestBtn.addEventListener('click', () => {
-      contentInput.value = sampleSuggestions[suggestIdx % sampleSuggestions.length];
-      suggestIdx++;
+      if (!suggestBag.length) {
+        suggestBag = sampleSuggestions.slice();
+        for (let i = suggestBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [suggestBag[i], suggestBag[j]] = [suggestBag[j], suggestBag[i]];
+        }
+        if (suggestBag.length > 1 && suggestBag[suggestBag.length - 1] === lastSuggestion) {
+          suggestBag.unshift(suggestBag.pop());
+        }
+      }
+      lastSuggestion = suggestBag.pop();
+      contentInput.value = lastSuggestion;
     });
 
     form.addEventListener('submit', async (e) => {
